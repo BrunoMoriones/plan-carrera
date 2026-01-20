@@ -6,7 +6,6 @@ type SimulateInput = {
   materias: Materia[];
   estados: MateriaEstado[];
   includeOptativas: boolean;
-  // codigoMateria -> nuevo estado simulado
   simulated: Record<string, SubjectStatus>;
 };
 
@@ -20,11 +19,13 @@ export function simulateProgress(input: SimulateInput) {
 
   for (const [codigo, estado] of Object.entries(simulated)) {
     const prev = mergedByCode.get(codigo);
+
+    // ✅ IMPORTANTE: primero prev, luego piso con lo simulado
     mergedByCode.set(codigo, {
+      ...(prev ?? { codigo, updatedAt: Date.now(), estado }),
       codigo,
       estado,
       updatedAt: Date.now(),
-      ...(prev ?? {}),
     });
   }
 
@@ -34,11 +35,12 @@ export function simulateProgress(input: SimulateInput) {
   const scoredAfter = rankCursables(materias, mergedEstados, { includeOptativas });
 
   const beforeSet = new Set(scoredBefore.map((s) => s.codigo));
-  const afterSet = new Set(scoredAfter.map((s) => s.codigo));
 
   const newlyUnlocked = scoredAfter
     .filter((s) => !beforeSet.has(s.codigo))
     .map((s) => s.codigo);
+
+  const afterSet = new Set(scoredAfter.map((s) => s.codigo));
 
   const noLongerCursable = scoredBefore
     .filter((s) => !afterSet.has(s.codigo))

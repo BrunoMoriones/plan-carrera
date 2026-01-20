@@ -59,12 +59,11 @@ export default function PlanLoaderPage() {
       // Normalización + validación básica
       const materias = raw
         .map((m) => {
-          const codigo = String(m.codigo ?? "").trim(); // ✅ permite "1", "2", "3", "3.4.225", etc.
+          const codigo = String(m.codigo ?? "").trim(); // permite "1", "2", "3", "3.4.225", etc.
           const nombre = String(m.nombre ?? "").trim();
 
-          // ✅ Inferencia de tipo: si viene, lo respeta; si no viene, lo infiere por nombre
-          const tipoInferred =
-            m.tipo ?? (/optativa/i.test(nombre) ? "OPTATIVA" : "TRONCAL");
+          // Inferencia de tipo: si viene, lo respeta; si no viene, lo infiere por nombre
+          const tipoInferred = m.tipo ?? (/optativa/i.test(nombre) ? "OPTATIVA" : "TRONCAL");
 
           return {
             codigo,
@@ -73,7 +72,9 @@ export default function PlanLoaderPage() {
             cuatriPlan: Number(m.cuatriPlan ?? 0),
             horas: Number(m.horas ?? 0),
             tipo: tipoInferred as "TRONCAL" | "OPTATIVA",
-            anteriores: Array.isArray(m.anteriores) ? m.anteriores.map((x) => String(x).trim()) : [],
+            anteriores: Array.isArray(m.anteriores)
+              ? m.anteriores.map((x) => String(x).trim())
+              : [],
           };
         })
         .filter((m) => m.codigo && m.nombre);
@@ -82,6 +83,9 @@ export default function PlanLoaderPage() {
       const materiasFiltradas = includeOptativas
         ? materias
         : materias.filter((m) => m.tipo !== "OPTATIVA");
+
+      // ✅ Opción A: autodetectar cantidad de años por el máximo anioPlan del plan importado
+      const maxAnio = Math.max(1, ...materiasFiltradas.map((m) => Number(m.anioPlan ?? 1)));
 
       // Warnings: correlativas referencian códigos inexistentes dentro del plan importado
       const codes = new Set(materiasFiltradas.map((m) => m.codigo));
@@ -93,43 +97,63 @@ export default function PlanLoaderPage() {
       }
 
       // Modo reemplazar: limpiar materias + estados + oferta (opcional)
-      await db.transaction("rw", db.materias, db.estados, db.sections, db.blocks, async () => {
-        if (mode === "REEMPLAZAR") {
-          await db.materias.clear();
-          await db.estados.clear();
-          await db.sections.clear();
-          await db.blocks.clear();
-        }
+      // Nota: Dexie soporta muchas tablas, pero el overload tipado de TS a veces limita la cantidad.
+      // Por eso casteamos db.transaction a any.
+      await (db as any).transaction(
+        "rw",
+        db.materias,
+        db.estados,
+        db.sections,
+        db.blocks,
+        db.settings,
+        async () => {
+          if (mode === "REEMPLAZAR") {
+            await db.materias.clear();
+            await db.estados.clear();
+            await db.sections.clear();
+            await db.blocks.clear();
+          }
 
-        // upsert materias
-        await db.materias.bulkPut(materiasFiltradas as any);
+          // upsert materias
+          await db.materias.bulkPut(materiasFiltradas as any);
 
-        // crear estados NO_CURSADA para materias nuevas (si no existen)
-        const existingEstados = await db.estados.toArray();
-        const estadoByCodigo = new Set(existingEstados.map((e) => e.codigo));
-        const nuevosEstados = materiasFiltradas
-          .filter((m) => !estadoByCodigo.has(m.codigo))
-          .map((m) => ({
-            codigo: m.codigo,
-            estado: "NO_CURSADA" as const,
+          // ✅ guardar cantidadAnios según el plan
+          const existingSettings = await db.settings.get("app");
+          await db.settings.put({
+            ...(existingSettings ?? { id: "app", cantidadAnios: maxAnio, updatedAt: Date.now() }),
+            id: "app",
+            cantidadAnios: maxAnio,
             updatedAt: Date.now(),
-          }));
+          });
 
-        if (nuevosEstados.length > 0) {
-          await db.estados.bulkPut(nuevosEstados);
+          // crear estados NO_CURSADA para materias nuevas (si no existen)
+          const existingEstados = await db.estados.toArray();
+          const estadoByCodigo = new Set(existingEstados.map((e: any) => e.codigo));
+
+          const nuevosEstados = materiasFiltradas
+            .filter((m) => !estadoByCodigo.has(m.codigo))
+            .map((m) => ({
+              codigo: m.codigo,
+              estado: "NO_CURSADA" as const,
+              updatedAt: Date.now(),
+            }));
+
+          if (nuevosEstados.length > 0) {
+            await db.estados.bulkPut(nuevosEstados);
+          }
         }
-      });
+      );
 
       const warnText =
         missingRefs.size > 0
           ? ` ⚠️ Correlativas que no están en el plan importado: ${Array.from(missingRefs).join(", ")}`
           : "";
 
-      // (opcional) conteo de optativas detectadas por inferencia
+      // conteo de optativas detectadas por inferencia
       const optCount = materias.filter((m) => m.tipo === "OPTATIVA").length;
 
       setMsg(
-        `Plan cargado: ${materiasFiltradas.length} materias. Modo: ${mode}. Optativas detectadas: ${optCount}.${warnText}`
+        `Plan cargado: ${materiasFiltradas.length} materias. Modo: ${mode}. Años detectados: ${maxAnio}. Optativas detectadas: ${optCount}.${warnText}`
       );
     } catch (e: any) {
       console.error(e);
