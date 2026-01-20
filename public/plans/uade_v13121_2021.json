@@ -1,0 +1,369 @@
+[
+  {
+    "codigo": "3.4.225",
+    "nombre": "Introducción a la Algoritmia",
+    "anioPlan": 1,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "3.4.164",
+    "nombre": "Sistemas de Información I",
+    "anioPlan": 1,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "3.4.072",
+    "nombre": "Arquitectura de Computadores",
+    "anioPlan": 1,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "1.2.001",
+    "nombre": "Marketing",
+    "anioPlan": 1,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "3.4.226",
+    "nombre": "Diseño y Desarrollo web",
+    "anioPlan": 1,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "3.4.227",
+    "nombre": "Algoritmos y Estructuras de Datos I",
+    "anioPlan": 1,
+    "cuatriPlan": 2,
+    "horas": 68,
+    "anteriores": [
+      "3.4.225"
+    ]
+  },
+  {
+    "codigo": "3.4.207",
+    "nombre": "Sistemas de Información II",
+    "anioPlan": 1,
+    "cuatriPlan": 2,
+    "horas": 68,
+    "anteriores": [
+      "3.4.164"
+    ]
+  },
+  {
+    "codigo": "3.4.075",
+    "nombre": "Sistemas Operativos",
+    "anioPlan": 1,
+    "cuatriPlan": 2,
+    "horas": 68,
+    "anteriores": [
+      "3.4.072"
+    ]
+  },
+  {
+    "codigo": "3.1.024",
+    "nombre": "Matemática Discreta",
+    "anioPlan": 1,
+    "cuatriPlan": 2,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "3.4.228",
+    "nombre": "Testing de Aplicaciones",
+    "anioPlan": 1,
+    "cuatriPlan": 2,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "3.4.229",
+    "nombre": "Algoritmos y Estructuras de Datos II",
+    "anioPlan": 2,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": [
+      "3.4.227"
+    ]
+  },
+  {
+    "codigo": "3.4.208",
+    "nombre": "Paradigma Orientado a Objetos",
+    "anioPlan": 2,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "3.4.230",
+    "nombre": "Redes de Datos",
+    "anioPlan": 2,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "1.4.076",
+    "nombre": "Fundamentos de Economía",
+    "anioPlan": 2,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "3.4.131",
+    "nombre": "Gestión de Personas en Organizaciones de Tecnología",
+    "anioPlan": 2,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "3.4.231",
+    "nombre": "Diseño y Análisis de Algoritmos",
+    "anioPlan": 2,
+    "cuatriPlan": 2,
+    "horas": 68,
+    "anteriores": [
+      "3.4.229"
+    ]
+  },
+  {
+    "codigo": "3.4.142",
+    "nombre": "Dirección de Proyectos de Tecnología",
+    "anioPlan": 2,
+    "cuatriPlan": 2,
+    "horas": 68,
+    "anteriores": [
+      "3.4.207"
+    ]
+  },
+  {
+    "codigo": "3.4.209",
+    "nombre": "Ingeniería de Datos I",
+    "anioPlan": 2,
+    "cuatriPlan": 2,
+    "horas": 68,
+    "anteriores": [
+      "3.1.024"
+    ]
+  },
+  {
+    "codigo": "3.4.214",
+    "nombre": "Ingeniería de Software",
+    "anioPlan": 2,
+    "cuatriPlan": 2,
+    "horas": 68,
+    "anteriores": [
+      "3.4.207"
+    ]
+  },
+  {
+    "codigo": "1.1.093",
+    "nombre": "Liderazgo y Negociación",
+    "anioPlan": 2,
+    "cuatriPlan": 2,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "1",
+    "nombre": "Optativa I",
+    "anioPlan": 3,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "3.4.082",
+    "nombre": "Aplicaciones Interactivas",
+    "anioPlan": 3,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": [
+      "3.4.208"
+    ]
+  },
+  {
+    "codigo": "3.4.210",
+    "nombre": "Proceso de Desarrollo de Software",
+    "anioPlan": 3,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": [
+      "3.4.208"
+    ]
+  },
+  {
+    "codigo": "3.4.092",
+    "nombre": "Seguridad e Integridad de la Información",
+    "anioPlan": 3,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": [
+      "3.4.230"
+    ]
+  },
+  {
+    "codigo": "3.1.049",
+    "nombre": "Probabilidad y Estadística",
+    "anioPlan": 3,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "2.4.216",
+    "nombre": "Examen de Inglés",
+    "anioPlan": 3,
+    "cuatriPlan": 1,
+    "horas": 0,
+    "anteriores": []
+  },
+  {
+    "codigo": "2",
+    "nombre": "Optativa II",
+    "anioPlan": 3,
+    "cuatriPlan": 2,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "3.4.233",
+    "nombre": "Seminario de Gestión de Tecnología",
+    "anioPlan": 3,
+    "cuatriPlan": 2,
+    "horas": 118,
+    "anteriores": [
+      "3.4.208",
+      "3.4.209"
+    ]
+  },
+  {
+    "codigo": "3.4.213",
+    "nombre": "Ingeniería de Datos II",
+    "anioPlan": 3,
+    "cuatriPlan": 2,
+    "horas": 68,
+    "anteriores": [
+      "3.4.209"
+    ]
+  },
+  {
+    "codigo": "3.4.139",
+    "nombre": "Evaluación de Proyectos de Tecnología",
+    "anioPlan": 3,
+    "cuatriPlan": 2,
+    "horas": 68,
+    "anteriores": [
+      "3.1.049"
+    ]
+  },
+  {
+    "codigo": "3.1.056",
+    "nombre": "Estadística Avanzada",
+    "anioPlan": 3,
+    "cuatriPlan": 2,
+    "horas": 68,
+    "anteriores": [
+      "3.1.049"
+    ]
+  },
+  {
+    "codigo": "3",
+    "nombre": "Optativa III",
+    "anioPlan": 4,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "3.4.216",
+    "nombre": "Desarrollo de Aplicaciones I",
+    "anioPlan": 4,
+    "cuatriPlan": 1,
+    "horas": 108,
+    "anteriores": [
+      "3.4.082"
+    ]
+  },
+  {
+    "codigo": "3.4.141",
+    "nombre": "Seguridad de Procesos y Aplicaciones",
+    "anioPlan": 4,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": [
+      "3.4.210"
+    ]
+  },
+  {
+    "codigo": "3.4.217",
+    "nombre": "Ciencia de Datos",
+    "anioPlan": 4,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": [
+      "3.4.209"
+    ]
+  },
+  {
+    "codigo": "3.4.220",
+    "nombre": "Tendencias Tecnológicas",
+    "anioPlan": 4,
+    "cuatriPlan": 1,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "4",
+    "nombre": "Optativa IV",
+    "anioPlan": 4,
+    "cuatriPlan": 2,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "3.4.218",
+    "nombre": "Desarrollo de Aplicaciones II",
+    "anioPlan": 4,
+    "cuatriPlan": 2,
+    "horas": 168,
+    "anteriores": [
+      "3.4.082"
+    ]
+  },
+  {
+    "codigo": "3.4.135",
+    "nombre": "Tecnología e Innovación",
+    "anioPlan": 4,
+    "cuatriPlan": 2,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "3.4.221",
+    "nombre": "Negocios Tecnológicos",
+    "anioPlan": 4,
+    "cuatriPlan": 2,
+    "horas": 68,
+    "anteriores": []
+  },
+  {
+    "codigo": "2.3.056",
+    "nombre": "Derecho Informático",
+    "anioPlan": 4,
+    "cuatriPlan": 2,
+    "horas": 68,
+    "anteriores": []
+  }
+]

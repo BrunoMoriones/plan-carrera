@@ -6,8 +6,10 @@ import RecommendPage from "./features/recommend/RecommendPage";
 import OfertaPage from "./features/oferta/OfertaPage";
 import CalendarPage from "./features/calendar/CalendarPage";
 import SimulatePage from "./features/simulate/SimulatePage";
+import PlanLoaderPage from "./features/plan/PlanLoaderPage";
 
 type Tab =
+  | "planes"
   | "materias"
   | "malla"
   | "validaciones"
@@ -23,6 +25,9 @@ export default function App() {
     <div className="min-h-screen bg-gray-50">
       <div className="mx-auto max-w-6xl p-6">
         <div className="mb-4 flex flex-wrap gap-2">
+          <TabButton active={tab === "planes"} onClick={() => setTab("planes")}>
+            Planes
+          </TabButton>
           <TabButton active={tab === "materias"} onClick={() => setTab("materias")}>
             Materias
           </TabButton>
@@ -46,6 +51,7 @@ export default function App() {
           </TabButton>
         </div>
 
+        {tab === "planes" && <PlanLoaderPage />}
         {tab === "materias" && <SubjectsPage />}
         {tab === "malla" && <GridPage />}
         {tab === "validaciones" && <HealthPage />}
