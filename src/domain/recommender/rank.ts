@@ -53,7 +53,8 @@ export function rankCursables(
   scored.sort((a, b) => {
     if (b.directUnlock !== a.directUnlock) return b.directUnlock - a.directUnlock;
     if (b.totalImpact !== a.totalImpact) return b.totalImpact - a.totalImpact;
-    return a.horas - b.horas;
+    if (a.horas !== b.horas) return a.horas - b.horas;
+    return a.codigo.localeCompare(b.codigo);
   });
 
   return scored;

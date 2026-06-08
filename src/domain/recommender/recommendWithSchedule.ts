@@ -18,9 +18,9 @@ export interface RecommendScheduleOptions {
   maxHorasSugeridas?: number;
 
   termOffer: TermOfferSection[];
-  maxSchedulesPerPack: number; // 1..3
+  maxSchedulesPerPack: number;
   onlyWithinWindow?: { startMin: number; endMin: number };
-  strictOffer: boolean; // si true, solo packs con oferta para todas
+  strictOffer: boolean;
 }
 
 export function recommendTopPacksWithSchedule(
@@ -29,11 +29,29 @@ export function recommendTopPacksWithSchedule(
   scoredCursables: ScoredSubject[],
   options: RecommendScheduleOptions
 ): ScheduledPack[] {
-  // Primero: packs por lógica actual
-  const base = recommendTopPacks(materias, estados, scoredCursables, {
+  const offeredCodes = new Set(options.termOffer.map((s) => s.materiaCodigo));
+
+  /*
+    En modo estricto, solo tiene sentido recomendar materias que tengan oferta cargada.
+    Si no hacemos esto, el algoritmo puede gastar sus primeros Top N packs en materias
+    cursables pero sin comisión, y luego las descarta todas.
+  */
+  const scoredForSchedule = options.strictOffer
+    ? scoredCursables.filter((s) => offeredCodes.has(s.codigo))
+    : scoredCursables;
+
+  if (scoredForSchedule.length < options.k) {
+    return [];
+  }
+
+  /*
+    Generamos más combinaciones base que las 5 finales.
+    Luego filtramos por factibilidad horaria y recién ahí devolvemos Top 5.
+  */
+  const base = recommendTopPacks(materias, estados, scoredForSchedule, {
     k: options.k,
     includeOptativas: options.includeOptativas,
-    topN: Math.max(options.topN, 10), // generamos más y luego filtramos por factibilidad
+    topN: Math.max(options.topN * 50, 100),
     maxHorasSugeridas: options.maxHorasSugeridas,
   });
 
@@ -53,18 +71,19 @@ export function recommendTopPacksWithSchedule(
 
     out.push({
       ...p,
-      schedules: schedules.map(a => ({ assignment: a })),
+      schedules: schedules.map((a) => ({ assignment: a })),
       isFeasible: feasible,
-      reason: feasible ? undefined : "No hay combinación de comisiones sin solape (o falta oferta).",
+      reason: feasible
+        ? undefined
+        : "No hay combinación de comisiones sin solape o falta oferta para alguna materia.",
     });
   }
 
-  // Preferimos factibles arriba; luego por desbloqueo/horas ya viene bastante bien
   out.sort((a, b) => {
     if (a.isFeasible !== b.isFeasible) return a.isFeasible ? -1 : 1;
     if (b.unlockedCount !== a.unlockedCount) return b.unlockedCount - a.unlockedCount;
     if (a.totalHoras !== b.totalHoras) return a.totalHoras - b.totalHoras;
-    return (b.score ?? 0) - (a.score ?? 0);
+    return b.score - a.score;
   });
 
   return out.slice(0, options.topN);
